@@ -32,12 +32,17 @@ jobs:
           unzip -q gradle-8.9-bin.zip
           echo "$PWD/gradle-8.9/bin" >> $GITHUB_PATH
 
+      - name: Extract MiniCut project
+        run: |
+          unzip -q MiniCutAndroid_starter.zip -d project
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle -p project assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MiniCut-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-          
+          path: project/app/build/outputs/apk/debug/app-debug.apk
+
+    
